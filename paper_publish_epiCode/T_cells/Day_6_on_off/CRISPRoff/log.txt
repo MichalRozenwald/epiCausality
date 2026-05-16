@@ -1,0 +1,53 @@
+[modkit-logging/src/lib.rs::69][2026-05-15 20:10:16][DEBUG] command line: modkit pileup /home/michalula/code/epiCausality/paper_publish_epiCode/T_cells/Day_6_on_off/CRISPRoff/dimelo_v2_output/pre_filtered_ROI_reads_day6_CRoff_Tcells_mC0.7_T2Tv2_NoFullyUnmeth_ovrlap0.9_mismat0.7_mapQ60_modBaseQ10.bam /home/michalula/code/epiCausality/paper_publish_epiCode/T_cells/Day_6_on_off/CRISPRoff/dimelo_v2_output/new_pileup/20260515_noFilter_mC07_pileup_CROFF_Day6_Tcells.bed --cpg --ref /home/michalula/data/ref_genomes/t2t_v2_0/chm13v2.0.fa --threads 32 --log-filepath log.txt
+[modkit-logging/src/lib.rs::69][2026-05-15 20:11:19][DEBUG] command line: modkit pileup /home/michalula/code/epiCausality/epiCode/analyze_ont_data/T2T_v2.0_mapped/T_cells/day_6/croff/analyze_single_reads/dimelo_v2_output/pre_filtered_ROI_reads_day6_CRoff_Tcells_mC0.7_T2Tv2_NoFullyUnmeth_ovrlap0.9_mismat0.7_mapQ60_modBaseQ10.bam /home/michalula/code/epiCausality/epiCode/analyze_ont_data/T2T_v2.0_mapped/T_cells/day_6/croff/analyze_single_reads/dimelo_v2_output/new_pileup/20260515_noFilter_mC07_pileup_CROFF_Day6_Tcells.bed --cpg --ref /home/michalula/data/ref_genomes/t2t_v2_0/chm13v2.0.fa --threads 32 --log-filepath log.txt
+[modkit-core/src/command_utils.rs::295][2026-05-15 20:11:19][INFO] calculated chunk size: 48, interval size 100000, processing 4800000 positions concurrently
+[modkit-core/src/pileup/subcommand.rs::536][2026-05-15 20:11:19][INFO] filtering to only CpG motifs
+[modkit-core/src/command_utils.rs::102][2026-05-15 20:11:19][INFO] attempting to sample 10042 reads
+[modkit-core/src/reads_sampler/mod.rs::49][2026-05-15 20:11:19][DEBUG] found BAM index, sampling reads in 1000000 base pair chunks
+[modkit-core/src/reads_sampler/sampling_schedule.rs::261][2026-05-15 20:11:19][DEBUG] removed 0 contigs from schedule with <= 1 reads
+[modkit-core/src/reads_sampler/sampling_schedule.rs::141][2026-05-15 20:11:19][DEBUG] derived sampling schedule, sampling total 3466 reads from 1 contig, 0 unmapped reads
+[modkit-core/src/reads_sampler/sampling_schedule.rs::164][2026-05-15 20:11:19][DEBUG] schedule
+ chrom  count/frac 
+ 0      3466 
+
+[modkit-core/src/interval_chunks.rs::526][2026-05-15 20:11:19][DEBUG] there is a single contig to work on (in 1 parts)
+[modkit-core/src/interval_chunks.rs::558][2026-05-15 20:11:19][DEBUG] no more records to process
+[modkit-core/src/reads_sampler/mod.rs::390][2026-05-15 20:11:19][DEBUG] final mapped reads sampled:
+ 0      56 
+ total  56 
+
+[modkit-core/src/reads_sampler/mod.rs::126][2026-05-15 20:11:19][DEBUG] sampled 56 records
+[modkit-core/src/command_utils.rs::123][2026-05-15 20:11:19][DEBUG] estimated pass threshold 0.7519531 for primary sequence base C
+[modkit-core/src/pileup/subcommand.rs::655][2026-05-15 20:11:19][INFO] Using filter threshold 0.7519531 for C.
+[modkit-core/src/interval_chunks.rs::531][2026-05-15 20:11:19][DEBUG] there are 25 contig(s) to work on (25 parts)
+[modkit-core/src/interval_chunks.rs::558][2026-05-15 20:12:08][DEBUG] no more records to process
+[modkit-core/src/pileup/subcommand.rs::812][2026-05-15 20:12:08][INFO] Done, processed 439 rows. Processed ~3440 reads and skipped zero reads.
+[modkit-logging/src/lib.rs::69][2026-05-15 20:14:17][DEBUG] command line: modkit pileup /home/michalula/code/epiCausality/epiCode/analyze_ont_data/T2T_v2.0_mapped/T_cells/day_6/unedited/analyze_single_reads/dimelo_v2_output/pre_filtered_ROI_reads_day6_unedited_Tcells_mC0.7_T2Tv2_NoFullyUnmeth_ovrlap0.9_mismat0.7_mapQ60_modBaseQ10.bam /home/michalula/code/epiCausality/epiCode/analyze_ont_data/T2T_v2.0_mapped/T_cells/day_6/unedited/analyze_single_reads/dimelo_v2_output/new_pileup/20260515_noFilter_mC07_pileup_NT_Day6_Tcells.bed --cpg --ref /home/michalula/data/ref_genomes/t2t_v2_0/chm13v2.0.fa --threads 32 --log-filepath log.txt
+[modkit-core/src/command_utils.rs::295][2026-05-15 20:14:17][INFO] calculated chunk size: 48, interval size 100000, processing 4800000 positions concurrently
+[modkit-core/src/pileup/subcommand.rs::536][2026-05-15 20:14:17][INFO] filtering to only CpG motifs
+[modkit-core/src/command_utils.rs::102][2026-05-15 20:14:17][INFO] attempting to sample 10042 reads
+[modkit-core/src/reads_sampler/mod.rs::49][2026-05-15 20:14:17][DEBUG] found BAM index, sampling reads in 1000000 base pair chunks
+[modkit-core/src/reads_sampler/sampling_schedule.rs::261][2026-05-15 20:14:17][DEBUG] removed 0 contigs from schedule with <= 1 reads
+[modkit-core/src/reads_sampler/sampling_schedule.rs::141][2026-05-15 20:14:17][DEBUG] derived sampling schedule, sampling total 1598 reads from 4 contigs, 0 unmapped reads
+[modkit-core/src/reads_sampler/sampling_schedule.rs::164][2026-05-15 20:14:17][DEBUG] schedule
+ chrom  count/frac 
+ 0      1595 
+ 10     1 
+ 17     1 
+ 9      1 
+
+[modkit-core/src/interval_chunks.rs::531][2026-05-15 20:14:17][DEBUG] there are 4 contig(s) to work on (4 parts)
+[modkit-core/src/interval_chunks.rs::558][2026-05-15 20:14:17][DEBUG] no more records to process
+[modkit-core/src/reads_sampler/mod.rs::390][2026-05-15 20:14:17][DEBUG] final mapped reads sampled:
+ 0      56 
+ 10     0 
+ 9      0 
+ 17     0 
+ total  56 
+
+[modkit-core/src/reads_sampler/mod.rs::126][2026-05-15 20:14:17][DEBUG] sampled 56 records
+[modkit-core/src/command_utils.rs::123][2026-05-15 20:14:17][DEBUG] estimated pass threshold 0.7480469 for primary sequence base C
+[modkit-core/src/pileup/subcommand.rs::655][2026-05-15 20:14:17][INFO] Using filter threshold 0.7480469 for C.
+[modkit-core/src/interval_chunks.rs::531][2026-05-15 20:14:17][DEBUG] there are 25 contig(s) to work on (25 parts)
+[modkit-core/src/interval_chunks.rs::558][2026-05-15 20:14:59][DEBUG] no more records to process
+[modkit-core/src/pileup/subcommand.rs::812][2026-05-15 20:14:59][INFO] Done, processed 286 rows. Processed ~1594 reads and skipped zero reads.
