@@ -1,0 +1,60 @@
+================================================================================
+5. THE DECISIVE ARGUMENT AGAINST AN ALLELIC MOSAIC
+================================================================================
+  Each nanopore read is one DNA molecule, so one allele of one cell. If CRISPRoff
+  acted on only one allele per cell (a true allelic mosaic), then at most 50% of
+  molecules could carry deposited methylation, whichever allele each cell chose.
+  The observed edited-molecule fraction therefore bounds monoallelic editing directly,
+  with no need to pair the two alleles of the same cell.
+
+  edited-molecule threshold (unedited 95th pct)        = 0.227
+  edited molecules, Day 6 CRISPRoff, both alleles      = 6,613/6,650 = 0.9944  [0.9923, 0.9961]
+  maximum compatible with strictly monoallelic editing  = 0.5000
+  -> monoallelic / mosaic editing is excluded by 81 SD
+
+================================================================================
+6. PRE-EXISTING ALLELE-SPECIFIC METHYLATION vs CRISPRoff-INDUCED
+================================================================================
+  CpGs tested in both samples: 137
+    allele-different in CRISPRoff (q<0.05) ......... 18
+    allele-different in unedited  (q<0.05) ......... 20
+    in BOTH (pre-existing ASM, not CRISPRoff) ...... 8
+    CRISPRoff only ................................. 10
+  Spearman corr. of (A-G) between samples: rho=+0.343 p=4.05e-05
+
+  CpGs allele-different in BOTH samples (same direction = inherited haplotype difference):
+ cpg_index       t2t  rel_to_TSS  diff_uned  diff_croff  same_sign
+        22 206586121        -853     -0.166      -0.075       True
+        23 206586164        -810     -0.165      -0.054       True
+        25 206586174        -800     -0.082      -0.061       True
+        26 206586176        -798     -0.146      -0.043       True
+        28 206586180        -794     -0.224      -0.035       True
+        29 206586182        -792     -0.206      -0.056       True
+        30 206586184        -790     -0.204      -0.046       True
+       126 206587863         889     -0.075      -0.038       True
+
+  Edit site (CpG 74-90, TSS+39..+114): any allele difference?
+    CRISPRoff q<0.05: 0 of 17; max |A-G| = 0.0259 at CpG_76
+
+================================================================================
+7. THRESHOLD SENSITIVITY  (the lab uses 5mC prob cut-offs 0.7 and 0.995)
+================================================================================
+   thresh sample           mean A   mean G       A-G                 95% CI          p
+    0.500 day6_croff       0.6900   0.6859   +0.0041   [-0.0018,+0.0100]       0.26
+    0.500 day6_unedited    0.1031   0.1234   -0.0203   [-0.0251,-0.0154]   4.17e-16
+    0.700 day6_croff       0.6286   0.6292   -0.0006   [-0.0065,+0.0052]      0.743
+    0.700 day6_unedited    0.0684   0.0906   -0.0222   [-0.0261,-0.0182]   4.69e-25
+    0.900 day6_croff       0.5236   0.5318   -0.0082   [-0.0144,-0.0021]     0.0119
+    0.900 day6_unedited    0.0378   0.0614   -0.0236   [-0.0269,-0.0204]   4.26e-41
+    0.995 day6_croff       0.2780   0.2930   -0.0150   [-0.0210,-0.0090]   2.89e-06
+    0.995 day6_unedited    0.0150   0.0309   -0.0159   [-0.0180,-0.0138]   4.56e-43
+
+================================================================================
+8. DETECTION LIMIT: what allelic difference would we have seen?
+================================================================================
+  core_gain    n(A)=3,749 n(G)=2,901  observed A-G = +0.0041, 95% CI half-width = 0.0058
+               -> any true allelic difference larger than 1.0 percentage points is excluded
+  peak_78_83   n(A)=2,682 n(G)=2,224  observed A-G = -0.0006, 95% CI half-width = 0.0113
+               -> any true allelic difference larger than 1.2 percentage points is excluded
+
+Wrote /home/michalula/code/epiCausality/epiCode/haplotype_phasing/allele_specific_editing/data/results_extra.json

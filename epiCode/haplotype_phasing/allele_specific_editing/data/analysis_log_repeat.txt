@@ -1,0 +1,59 @@
+================================================================================
+9. DIFFERENCE-IN-DIFFERENCES: the allelic asymmetry CRISPRoff itself creates
+================================================================================
+  (A-G)_CRISPRoff  minus  (A-G)_unedited. Zero = CRISPRoff treats the alleles alike.
+
+  window         (A-G) unedited   (A-G) CRISPRoff       DiD               95% CI        p
+  core_gain             -0.0203           +0.0041   +0.0244  [+0.0171,+0.0318]        0
+  peak_78_83            -0.0051           -0.0006   +0.0045  [-0.0102,+0.0180]    0.574
+
+================================================================================
+10. IS THE (GC)n/(CA)n REPEAT A LENGTH POLYMORPHISM BETWEEN THE HAPLOTYPES?
+================================================================================
+  repeat interval chr1:206,586,160-206,586,240 (T2T) = the 31 bp Z-DNA window + (CA)n
+  control interval chr1:206,586,900-206,586,980 (unique sequence, same length)
+  reference length: repeat 81 bp, control 81 bp
+
+  sample         allele     n  repeat median  repeat mean  control median  control mean
+  day6_croff          A  3712           79.0        78.10            80.0         79.15
+  day6_croff          G  2872           68.0        68.15            80.0         79.18
+    day6_croff: repeat A-G = +9.95 bp (p=0);  control A-G = -0.03 bp (p=0.317)
+  day6_unedited       A  1382           80.0        79.24            80.0         79.31
+  day6_unedited       G  1227           69.0        68.21            80.0         79.62
+    day6_unedited: repeat A-G = +11.03 bp (p=0);  control A-G = -0.31 bp (p=0.27)
+
+  repeat-length distribution, Day 6 unedited (bp aligned to the 81 bp reference interval):
+allele     A    G
+rep_len          
+58         1   11
+60         1   13
+61         2   17
+62         4   35
+63         7   37
+64         3   56
+65         5   75
+66        11   92
+67        12  123
+68        19  103
+69        11  153
+70        17  121
+71        16  129
+72        27   58
+73        23   54
+74        45   29
+75        57   20
+76        67   22
+77        88    6
+78       118    2
+79       135   10
+80       124    5
+81       130    4
+82       104    2
+83       110    8
+84        64    1
+85        55    0
+86        38    1
+87        23    0
+88        17    0
+
+Wrote /home/michalula/code/epiCausality/epiCode/haplotype_phasing/allele_specific_editing/data/results_repeat_did.json

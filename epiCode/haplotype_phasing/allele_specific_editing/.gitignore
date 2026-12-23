@@ -1,0 +1,4 @@
+# modkit extract tables: 152 MB combined, regenerated in minutes from the BAMs by the
+# command recorded in reports/allele_specific_crisproff_cd55.md ("Data, code and how
+# this was run"). Everything downstream of them is committed.
+data/*_extract.tsv
