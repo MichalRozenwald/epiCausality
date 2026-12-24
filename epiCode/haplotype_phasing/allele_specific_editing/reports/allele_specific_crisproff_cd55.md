@@ -4,7 +4,7 @@ Michal (Misha) Rozenwald · UC Berkeley · Streets & Urnov labs
 2026-12-23
 
 CRISPRoff methylates both CD55 alleles, to the same depth, in essentially every cell. There is no
-allelic mosaic at Day 6.
+allelic mosaic, at Day 6 or at Day 35, in either of two unrelated donors.
 
 ## The answer in four numbers
 
@@ -26,8 +26,10 @@ carries methylation at 70% of the CpGs in the block, and the distribution is uni
 unedited subpopulation hiding behind the average.
 
 The one place in the locus with a genuine allelic difference is **not** the edit site. It is a
-(GC)n/(CA)n repeat 460 bp upstream, where the two haplotypes differ by about 11 bp. That
-difference is discussed below as both a validation and a caveat.
+(GC)n/(CA)n repeat 460 bp upstream. In the Day 6 donor the two haplotypes differ by about 11 bp
+there and carry an allelic methylation difference; in the second donor they differ by 2 to 4 bp and
+carry almost none. The difference tracks the repeat, not the editor, which is discussed below as
+both a validation and a caveat.
 
 ## How many reads survive: the feasibility question
 
@@ -157,6 +159,55 @@ The two blocks look the same: the same unmethylated promoter window in unedited 
 filled block after CRISPRoff, with no band of unedited molecules on either allele. The dotted
 black lines mark the differential peak and the dashed orange line marks CpG_52 next to the SNP.
 
+## Both donors, three timepoints
+
+The Day 6 libraries are one donor. The project also has Day 28 and Day 35 libraries, and the
+genotypes show these are a different person: two of the five variants are homozygous at Day 6 at a
+depth of thousands of reads and heterozygous at Day 28 and 35. One genome cannot do that. The lab
+record agrees. So Day 6 against Day 35 is not one experiment continued, but two independent tests
+of the same question in unrelated people.
+
+Those libraries were phased with the project's five-variant majority vote rather than the single
+SNP used above, and scored with the same per-molecule arithmetic. Everything below is at a 5mC call
+threshold of 0.70, over the six CpGs of the differential peak.
+
+| library | donor | molecules | hap 1 | hap 2 | difference | 95% CI | p |
+|---|---|---|---|---|---|---|---|
+| Day 6 unedited | 1 | 2,711 | 3.78% | 3.85% | −0.07 | −0.85 to +0.71 | 0.83 |
+| Day 6 CRISPRoff | 1 | 5,029 | 79.12% | 79.22% | −0.10 | −1.37 to +1.16 | 0.28 |
+| Day 28 unedited | 2 | 41 | 3.47% | 3.10% | +0.37 | −5.21 to +5.95 | 0.85 |
+| Day 35 unedited | 2 | 251 | 2.83% | 1.32% | +1.52 | −0.20 to +3.24 | 0.062 |
+| Day 35 CRISPRoff rep 1 | 2 | 448 | 82.54% | 85.31% | −2.77 | −6.79 to +1.26 | 0.21 |
+| Day 35 CRISPRoff rep 2B | 2 | 357 | 78.58% | 80.07% | −1.49 | −6.63 to +3.64 | 0.86 |
+
+No library shows an allelic preference at the edit site. The Day 35 confidence intervals are wider
+because the libraries are twenty times shallower, so they exclude differences above about 7 points
+rather than above 1.
+
+The mosaic argument also repeats. Taking each day's own unedited control to set the threshold,
+the fraction of molecules carrying deposited methylation is **97.0%** at Day 6, **97.5%** at Day 35
+replicate 1 and **95.2%** at replicate 2B, against the 50% ceiling that strictly monoallelic editing
+could not pass, which puts them 67, 20 and 17 standard deviations above it. The unedited libraries
+sit at 4 to 5%.
+
+**Biallelic methylation is therefore established by Day 6 and still biallelic at Day 35**, which is
+the maintenance question the Day 6 data alone could not reach.
+
+One library is missing from this table. Day 28 CRISPRoff has 13 to 18 reads at each variant and no
+read survives phasing, so it contributes nothing; Day 28 unedited, at 41 molecules, is reported but
+too thin to carry weight.
+
+![Figure 7. Two donors, three timepoints](../figures/fig7_all_days.png)
+Every library: the allelic difference at the edit site, the fraction of molecules carrying
+deposited methylation, and how the apparent allelic difference relates to the repeat.
+**How to read.** Panel A: a marker on the zero line means the two haplotypes behave alike; short
+bars are confident nulls, the long Day 28 bar is a thin library rather than a different answer.
+Panel B: the dashed line at 50% is the ceiling monoallelic editing could not pass, and every
+CRISPRoff library stands far above it. Panel C uses only the unedited libraries, because after
+editing the deposited methylation saturates both haplotypes and hides any baseline difference.
+There, the donor with an 11 bp repeat-length difference carries a 2.8 point allelic methylation
+difference, and the donor with 2 to 4 bp carries 0.1 to 0.6.
+
 ## Controls
 
 **Strand.** Methylation calls on R9.4.1 depend on which strand a read came from, and a SNP could
@@ -205,6 +256,11 @@ haplotypes separate cleanly: **allele A carries a median 80 bp and allele G a me
 11 bp difference, reproduced independently in both libraries. A control interval of the same
 length in unique sequence 700 bp away shows a difference of 0.03 bp (p = 0.32).
 
+The second donor settles what this means. There the two haplotypes differ by only 2 to 4 bp at the
+same repeat, and the allelic methylation difference over the amplicon falls to 0.06 points at Day 28
+and 0.56 at Day 35, against 2.82 points in the Day 6 donor. The apparent allele-specific methylation
+scales with the repeat-length difference rather than appearing wherever two haplotypes are compared.
+
 This cuts two ways, and both are worth keeping.
 
 It is a strong **validation of the phasing**. An 11 bp length polymorphism 460 bp from the SNP
@@ -243,11 +299,11 @@ the orange band, both panels sit flat on zero.
 molecules. The mosaic question is answered through the 50% ceiling argument, which is sound, but
 a direct observation of both alleles in one cell would need single-cell long-read data.
 
-**It is one donor, one timepoint, one replicate.** Day 6 CRISPRoff and Day 6 unedited come from
-the same donor and the same run, which is what makes the comparison clean, but there is no
-biological replicate here. The Day 28 and Day 35 libraries are from later experiments and were not
-analysed; whether the SNP is heterozygous in those donors has not been checked. Repeating this at
-Day 35 would show whether biallelic maintenance holds as well as biallelic establishment.
+**The deep data is one donor.** Day 6 CRISPRoff and Day 6 unedited come from the same donor and the
+same run, which is what makes that comparison clean. Day 28 and Day 35 are a second donor and do
+reproduce the result, but they are twenty times shallower, so they exclude allelic differences above
+about 7 points rather than above 1. Two donors is not a population: an allelic preference that
+depended on a variant neither donor carries would not show up here.
 
 **The allele ratio is mildly skewed** towards A in the CRISPRoff library relative to the unedited
 one. With 99.4% of molecules edited on both alleles there is no plausible route from a 3-point
@@ -264,12 +320,17 @@ rather than a finding.
 Re-derive the upstream repeat region per haplotype, assembling each haplotype's own sequence and
 calling CpGs against it, which would settle whether the ASM there is real.
 
-Phase the Day 35 CRISPRoff and unedited libraries if their donors are heterozygous at this SNP, to
-test whether both alleles stay methylated through 35 days, which is the maintenance question the
-Day 6 data cannot reach.
-
 Use the repeat length as a second phasing marker to recover reads that miss the SNP, which would
-add roughly the 2,683 CRISPRoff reads that fall short of it.
+add roughly the 2,683 Day 6 CRISPRoff reads that fall short of it. The two haplotypes' length
+distributions barely overlap in that donor, so length alone is informative, and it would also give
+Day 28 a chance, where phasing currently returns nothing.
+
+Deepen Day 28, or drop it. At 13 to 18 reads per variant the CRISPRoff library cannot be phased at
+all and the unedited one carries 41 molecules.
+
+Check whether any of the five variants is transcribed. Without allele-resolved expression the
+upstream allelic methylation stays a curiosity; two of the variants sit at TSS+1,106 and TSS+1,873,
+inside the gene body, so it is worth seeing whether either reaches mature mRNA.
 
 ## Concepts, definitions and references
 
@@ -336,9 +397,24 @@ belong to the same CpG, which was verified against the reference before any call
 coordinates come from `cd55_137cpgs_hg38_t2t.csv`; the hg38-to-T2T offset is 734,704, checked on
 every CpG. No read contributed two calls to one CpG.
 
+**Two phasings, and how they line up.** The Day 6 analysis above phases on the single SNP at
+T2T chr1:206,586,630. The project's `epiCode/analysis/allele_analysis.py` phases on five
+heterozygous positions by majority vote and names the groups haplotype 1 and 2. Compared read by
+read on the Day 6 libraries, **allele A is haplotype 1 and allele G is haplotype 2**, agreeing on
+2,434 of 2,497 jointly phased unedited reads (97.5%) and 4,490 of 4,790 CRISPRoff reads (93.7%).
+The (GC)n repeat length ties the labels to something physical: allele A and haplotype 1 both carry
+the 80 bp form, allele G and haplotype 2 the 68 bp form. Most of the disagreement is the single-SNP
+call being wrong, since a majority vote over five positions is the more robust of the two; the
+single SNP in exchange phases 1,860 Day 6 CRISPRoff reads that the five-variant vote drops.
+
 Scripts, run in order, in `epiCode/haplotype_phasing/allele_specific_editing/`:
 `01_assign_alleles.py`, `02_build_matrix.py`, `03_analyse.py`, `04_extra.py`,
-`05_repeat_and_did.py`, `07_figures.py`, `08_fig_summary.py`. Results are in `data/`, as
-`results.json`, `results_extra.json`, `results_repeat_did.json`, the per-CpG tables and the
-per-read score tables. Confidence intervals are 10,000-sample bootstraps where not stated
+`05_repeat_and_did.py`, `07_figures.py`, `08_fig_summary.py`, `10_cross_check_phasing.py`,
+`11_all_days.py`, `12_fig_all_days.py`. Results are in `data/`, as `results.json`,
+`results_extra.json`, `results_repeat_did.json`, `phasing_cross_check.json`,
+`results_all_days.json`, the per-CpG tables and the per-read score tables. The Day 28 and Day 35
+numbers are computed from the packed browser data that also feeds the site's allele page
+(`tellmemore/docs/data/allele_molecules.js`, written by
+`epicme.bio/epiCode/analysis/export_alleles_browser.py`), so the report and the page cannot drift
+apart. Confidence intervals are 10,000-sample bootstraps where not stated
 otherwise; group comparisons are two-sided Mann-Whitney or Fisher exact tests.

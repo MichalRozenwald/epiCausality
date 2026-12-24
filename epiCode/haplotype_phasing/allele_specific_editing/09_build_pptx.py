@@ -12,6 +12,8 @@ DATA, FIG, REP = (os.path.join(HERE, d) for d in ("data", "figures", "reports"))
 res   = json.load(open(os.path.join(DATA, "results.json")))
 extra = json.load(open(os.path.join(DATA, "results_extra.json")))
 rd    = json.load(open(os.path.join(DATA, "results_repeat_did.json")))
+days  = json.load(open(os.path.join(DATA, "results_all_days.json")))
+xphase= json.load(open(os.path.join(DATA, "phasing_cross_check.json")))
 
 FONT = "Red Hat Text"
 INK, INK2 = RGBColor(0x0B, 0x0B, 0x0B), RGBColor(0x52, 0x51, 0x4E)
@@ -61,9 +63,10 @@ def figure_slide(title, img, note, img_h=4.5):
 s = prs.slides.add_slide(BLANK); bg(s, DARK)
 tb(s, 0.8, 1.7, 11.7, 1.6, "Allele-specific CRISPRoff methylation at CD55,\none molecule at a time",
    size=38, bold=True, color=PAPER)
-tb(s, 0.8, 3.5, 11.7, 1.4,
+tb(s, 0.8, 3.4, 11.7, 1.6,
    "CRISPRoff methylates both alleles, to the same depth, in essentially every cell.\n"
-   "There is no allelic mosaic at Day 6.", size=19, color=RGBColor(0xED, 0xF3, 0xEF))
+   "No allelic mosaic, at Day 6 or at Day 35, in either of two unrelated donors.",
+   size=19, color=RGBColor(0xED, 0xF3, 0xEF))
 tb(s, 0.8, 5.5, 11.7, 0.9, "Michal (Misha) Rozenwald · UC Berkeley · Streets & Urnov labs\n2026-12-23",
    size=13, color=GREEN)
 
@@ -82,8 +85,8 @@ cards = [
      f"Monoallelic editing could not exceed 50%, so a mosaic is excluded."),
     ("70%", "of block CpGs methylated on the median edited molecule, in a single\n"
             "unimodal peak. Editing is near-complete but graded, not all-or-none."),
-    ("11 bp", "haplotype length difference at the (GC)n repeat 460 bp upstream.\n"
-              "It confirms the phasing, and it confounds the CpGs inside it."),
+    ("11 bp", "haplotype length difference at the (GC)n repeat 460 bp upstream, in the\n"
+              "Day 6 donor. It confirms the phasing, and it confounds the CpGs inside it."),
 ]
 for i, (big, small) in enumerate(cards):
     x, y = 0.6 + (i % 2) * 6.25, 1.35 + (i // 2) * 2.65
@@ -150,6 +153,79 @@ figure_slide("The molecules themselves",
              "line separates allele A above from allele G below. No band of unedited molecules on either "
              "allele.", 4.5)
 
+# ---------------------------------------------------------------- both donors
+section("Both donors, three timepoints",
+        "Day 6 is one person, Days 28 and 35 another. Two of the five variants are homozygous at "
+        "Day 6 at depth and heterozygous later, and one genome cannot do that.")
+s = prs.slides.add_slide(BLANK); bg(s, PAPER)
+tb(s, 0.6, 0.45, 12.1, 0.6, "No allelic preference in either donor, at either timepoint",
+   size=23, bold=True)
+rows = [("library", "donor", "molecules", "hap 1", "hap 2", "difference", "95% CI", "p")]
+LBL = {"d6_control":"Day 6 unedited", "d6_croff":"Day 6 CRISPRoff",
+       "d28_control":"Day 28 unedited", "d35_control":"Day 35 unedited",
+       "d35_croff_rep1":"Day 35 CRISPRoff rep 1", "d35_croff_rep2b":"Day 35 CRISPRoff rep 2B"}
+for k in ["d6_control","d6_croff","d28_control","d35_control","d35_croff_rep1","d35_croff_rep2b"]:
+    e = days["peak"][k]
+    rows.append((LBL[k], str(e["donor"]), f"{e['n']:,}",
+                 f"{e['mean_h1']*100:.2f}%", f"{e['mean_h2']*100:.2f}%",
+                 f"{e['diff']*100:+.2f}",
+                 f"{e['ci'][0]*100:+.2f} to {e['ci'][1]*100:+.2f}",
+                 f"{e['p']:.2g}"))
+tbl = s.shapes.add_table(len(rows), 8, Inches(0.6), Inches(1.25), Inches(12.1), Inches(3.4)).table
+for w, c in zip([2.9, 0.75, 1.3, 1.1, 1.1, 1.3, 2.3, 1.0], range(8)):
+    tbl.columns[c].width = Inches(w)
+for r, row in enumerate(rows):
+    for c, val in enumerate(row):
+        cell = tbl.cell(r, c); cell.text = ""
+        pr = cell.text_frame.paragraphs[0]; run = pr.add_run(); run.text = val
+        run.font.name, run.font.size = FONT, Pt(11.5)
+        run.font.bold = (r == 0)
+        run.font.color.rgb = PAPER if r == 0 else INK
+        if c: pr.alignment = PP_ALIGN.RIGHT
+        cell.fill.solid()
+        cell.fill.fore_color.rgb = DARK if r == 0 else (RGBColor(0xED,0xF3,0xEF) if r % 2 else PAPER)
+tb(s, 0.6, 4.95, 12.1, 1.6,
+   "Measured over the six differential-peak CpGs at a 5mC call threshold of 0.70, with the "
+   "project's five-variant phasing. The Day 35 intervals are wider only because those libraries "
+   "are twenty times shallower: they exclude differences above about 7 points rather than above 1.\n"
+   "Day 28 CRISPRoff is absent. It has 13 to 18 reads per variant and no read survives phasing.",
+   size=13, color=INK2)
+footer(s)
+
+s = prs.slides.add_slide(BLANK); bg(s, PAPER)
+tb(s, 0.6, 0.45, 12.1, 0.6, "Biallelic at Day 6, still biallelic at Day 35", size=23, bold=True)
+cards2 = [(f"{days['mosaic']['d6_croff']['all']['f']*100:.1f}%", "Day 6 CRISPRoff, donor 1",
+           f"{days['mosaic']['d6_croff']['z_vs_half']:+.0f} SD above the 50% ceiling"),
+          (f"{days['mosaic']['d35_croff_rep1']['all']['f']*100:.1f}%", "Day 35 CRISPRoff rep 1, donor 2",
+           f"{days['mosaic']['d35_croff_rep1']['z_vs_half']:+.0f} SD above the ceiling"),
+          (f"{days['mosaic']['d35_croff_rep2b']['all']['f']*100:.1f}%", "Day 35 CRISPRoff rep 2B, donor 2",
+           f"{days['mosaic']['d35_croff_rep2b']['z_vs_half']:+.0f} SD above the ceiling")]
+for i, (big, who, note) in enumerate(cards2):
+    x = 0.6 + i * 4.12
+    box = s.shapes.add_shape(1, Inches(x), Inches(1.3), Inches(3.85), Inches(2.1))
+    box.fill.solid(); box.fill.fore_color.rgb = RGBColor(0xED, 0xF3, 0xEF)
+    box.line.fill.background(); box.shadow.inherit = False; box.text_frame.text = ""
+    tb(s, x + 0.3, 1.55, 3.3, 0.8, big, size=30, bold=True, color=DARK)
+    tb(s, x + 0.3, 2.42, 3.3, 0.5, who, size=12, bold=True)
+    tb(s, x + 0.3, 2.82, 3.3, 0.5, note, size=11.5, color=INK2)
+tb(s, 0.6, 3.75, 12.1, 2.4,
+   "- Each read is one allele, so strictly monoallelic editing could not put more than 50% of "
+   "molecules above the threshold. Every CRISPRoff library is near 100%.\n"
+   "- The unedited libraries sit at 4 to 5%, which is what sets the threshold in the first place: "
+   "the 95th percentile of that day's own control.\n"
+   "- Establishment was the Day 6 question. Maintenance is the Day 35 question, and the answer is "
+   "the same, in a person who shares no haplotypes with the first.", size=15, space=9)
+footer(s)
+
+figure_slide("Two donors, three timepoints, one answer",
+             os.path.join(FIG, "fig7_all_days.png"),
+             "A: allelic difference at the edit site per library; short bars are confident nulls and "
+             "the long Day 28 bar is a thin library, not a different answer. B: molecules carrying "
+             "deposited methylation against the 50% monoallelic ceiling. C: unedited libraries only, "
+             "because after editing the methylation saturates both haplotypes; the donor whose "
+             "repeat differs by 11 bp carries a 2.8 point allelic difference, the donor at 2 to 4 bp "
+             "carries 0.1 to 0.6.", 3.7)
+
 # ---------------------------------------------------------------- controls
 section("Controls", "Strand, the CpG beside the SNP, read geometry, allele representation, "
         "and the probability cut-off.")
@@ -206,17 +282,19 @@ tb(s, 0.7, 1.25, 5.7, 5.2,
    "Limits\n\n"
    "- It cannot pair alleles within one cell. The mosaic question is answered through the 50% ceiling, "
    "which is sound, but direct observation needs single-cell long reads.\n"
-   "- One donor, one timepoint, one replicate. Day 6 edited and unedited share a donor and a run, which "
-   "is what makes the comparison clean, but there is no biological replicate.\n"
-   "- The upstream ASM result is a lead, not a finding.", size=14, space=7)
+   "- The deep data is one donor. Day 28 and 35 reproduce the result in a second person but are twenty "
+   "times shallower, so they exclude differences above about 7 points rather than above 1.\n"
+   "- Two donors is not a population.\n"
+   "- The upstream allelic methylation is a lead, not a finding.", size=14, space=7)
 tb(s, 6.9, 1.25, 5.7, 5.2,
    "Next\n\n"
    "- Re-derive the repeat region per haplotype, against each haplotype's own sequence, to settle whether "
-   "the upstream ASM is real.\n"
-   "- Phase Day 35 if its donor is heterozygous here, to test whether both alleles stay methylated. Day 6 "
-   "shows establishment; maintenance is a separate question.\n"
-   "- Use repeat length as a second phasing marker to recover the ~2,683 reads that miss the SNP.",
-   size=14, space=7)
+   "the upstream allelic methylation is real or an alignment artifact.\n"
+   "- Use repeat length as a second phasing marker to recover the ~2,683 Day 6 reads that miss the SNP, "
+   "and to give Day 28 a chance.\n"
+   "- Deepen Day 28 or drop it: its CRISPRoff library cannot be phased at all.\n"
+   "- Check whether any of the five variants is transcribed, so the allelic methylation can be tied "
+   "to expression.", size=14, space=7)
 footer(s)
 
 out = os.path.join(REP, "allele_specific_crisproff_cd55.pptx")

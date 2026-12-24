@@ -1,0 +1,65 @@
+{
+  "day6_unedited": {
+    "sample_there": "d6_control",
+    "n_here": 2631,
+    "n_there": 2923,
+    "n_both": 2497,
+    "agreement": 0.9747697236684021,
+    "mapping": {
+      "A": "hap1",
+      "G": "hap2"
+    },
+    "crosstab": {
+      "hap1": {
+        "A": 1283,
+        "G": 17
+      },
+      "hap2": {
+        "A": 46,
+        "G": 1151
+      }
+    },
+    "repeat_median": {
+      "A": 80.0,
+      "G": 69.0
+    },
+    "anchor": 206588080,
+    "variants_used": [
+      206588080,
+      206586630,
+      206588847
+    ]
+  },
+  "day6_croff": {
+    "sample_there": "d6_croff",
+    "n_here": 6650,
+    "n_there": 5864,
+    "n_both": 4790,
+    "agreement": 0.9373695198329853,
+    "mapping": {
+      "A": "hap1",
+      "G": "hap2"
+    },
+    "crosstab": {
+      "hap1": {
+        "A": 2885,
+        "G": 137
+      },
+      "hap2": {
+        "A": 163,
+        "G": 1605
+      }
+    },
+    "repeat_median": {
+      "A": 79.0,
+      "G": 68.0
+    },
+    "anchor": 206588847,
+    "variants_used": [
+      206588847,
+      206586169,
+      206586630,
+      206588080
+    ]
+  }
+}
